@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Aluno</title>
+</head>
+<body>
+
+    <h1>Formulário cadastrar alunos</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="nome" placeholder="Nome do aluno" required>
+        <input type="number" name="idade" placeholder="Idade do aluno" required>
+        <input type="email" name="email" placeholder="Email do aluno" required>
+        <input type="text" name="telefone" placeholder="Telefone do aluno">
+        <input type="text" name="endereco" placeholder="Endereço do aluno">
+        <input type="text" name="matricula" placeholder="Matrícula" required>
+        <input type="text" name="cpf" placeholder="CPF" required>
+        <input type="submit" value="Cadastrar">
+    </form>
+
+    <p><a href="{% url 'listar_alunos' %}">Ver lista de alunos</a></p>
+
+</body>
+</html>

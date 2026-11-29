@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Alunos</title>
+</head>
+<body>
+    <h1>Lista de Alunos</h1>
+    <ul>
+        {% for aluno in alunos %}
+        <li>{{ aluno.nome }} - {{ aluno.idade }} anos - Matrícula: {{ aluno.matricula }} - CPF: {{ aluno.cpf }}</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'cadastrar_alunos' %}">Cadastrar novo aluno</a></p>
+</body>
+</html>
