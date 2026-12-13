@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block titulo %}Atualizar Professor{% endblock %}
+{% block main %}
+<h2>Atualizar Professor</h2>
+{% include 'submenu.html' with cadastrar='cadastrarProfessor' listar='listarProfessor' pesquisar='pesquisarProfessor' %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ professor.nome }}" required>
+    </div>
+    <div class="campo">
+        <label>E-mail:</label>
+        <input type="email" name="email" value="{{ professor.email }}" required>
+    </div>
+    <div class="campo">
+        <label>Telefone:</label>
+        <input type="text" name="tel" value="{{ professor.tel }}" maxlength="11" required>
+    </div>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

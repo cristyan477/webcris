@@ -9,13 +9,4 @@ class Migration(migrations.Migration):
         ('alunos', '0001_initial'),
     ]
 
-    operations = [
-        migrations.RemoveField(
-            model_name='aluno',
-            name='cpf',
-        ),
-        migrations.RemoveField(
-            model_name='aluno',
-            name='matricula',
-        ),
-    ]
+    operations = []

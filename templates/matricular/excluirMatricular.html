@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir Matrícula{% endblock %}
+{% block main %}
+<h2>Excluir Matrícula</h2>
+<p>Deseja realmente excluir <strong>{{ matricula }}</strong>?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="perigo">Confirmar exclusão</button>
+    <a href="{% url 'listarMatricula' %}" class="botao cinza">Cancelar</a>
+</form>
+{% endblock %}

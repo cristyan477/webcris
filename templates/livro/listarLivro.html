@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block titulo %}Listar Livros{% endblock %}
+{% block main %}
+<h2>Lista de Livros</h2>
+{% include 'submenu.html' with cadastrar='cadastrarLivro' listar='listarLivro' pesquisar='pesquisarLivro' %}
+{% include 'livro/tabela.html' %}
+{% endblock %}

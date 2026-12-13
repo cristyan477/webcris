@@ -1,22 +1,40 @@
-from django.shortcuts import render, redirect
+from django.db.models import Q
+from django.shortcuts import render,redirect,get_object_or_404
 from .models import Professor
 
-def cadastrar_professor(request):
-    if request.method == "POST":
-        nome = request.POST["nome"]
-        email = request.POST["email"]
-        disciplina = request.POST["disciplina"]
-        telefone = request.POST["telefone"]
-
+def cadastrar(request):
+    if request.method == 'POST':
         professor = Professor(
-            nome=nome, email=email,
-            disciplina=disciplina, telefone=telefone
+            nome = request.POST['nome'],
+            email = request.POST['email'],
+            tel = request.POST['tel'],
         )
         professor.save()
-        return redirect("listar_professores")
+        return redirect('listarProfessor')
+    return render(request, 'professor/cadastrarprofessor.html')
 
-    return render(request, "professor/cadastrar.html")
-
-def listar_professores(request):
+def listar(request):
     professores = Professor.objects.all()
-    return render(request, "professor/listar.html", {"professores": professores})
+    return render(request,'professor/listarProf.html',{'professores':professores})
+
+def pesquisar(request):
+    nome = request.GET.get('nome', '')
+    professores = Professor.objects.filter(Q(nome__icontains = nome) | Q(email__icontains = nome))
+    return render(request, 'professor/pesquisarProf.html',{'professores': professores, 'busca': nome})
+
+def atualizar(request,id):
+    professor = get_object_or_404(Professor,id=id)
+    if request.method == 'POST':
+        professor.nome = request.POST.get('nome')
+        professor.email = request.POST.get('email')
+        professor.tel = request.POST.get('tel')
+        professor.save()
+        return redirect('listarProfessor')
+    return render(request,'professor/atualizarProfessor.html',{'professor': professor})
+
+def excluir(request,id):
+    professor = get_object_or_404(Professor,id=id)
+    if request.method == 'POST':
+        professor.delete()
+        return redirect('listarProfessor')
+    return render(request, 'professor/excluirProfessor.html',{'professor': professor})

@@ -1,0 +1,10 @@
+<div class="rolagem">
+<table>
+    <tr><th>ID</th><th>Nome</th><th>Carga horária</th><th>Nº de aulas</th><th>Matrícula</th><th>Professor</th><th>Ações</th></tr>
+    {% for disciplina in disciplinas %}
+    <tr><td>{{ disciplina.id }}</td><td>{{ disciplina.nome }}</td><td>{{ disciplina.cargaHoraria }}</td><td>{{ disciplina.numeroDeAulas }}</td><td>{{ disciplina.matricula.numero }} - {{ disciplina.matricula.aluno.nome }}</td><td>{{ disciplina.professor.nome|default:"-" }}</td><td><a href="{% url 'editarDisciplina' disciplina.id %}">Editar</a><a href="{% url 'excluirDisciplina' disciplina.id %}" class="excluir">Excluir</a></td></tr>
+    {% empty %}
+    <tr><td colspan="7">Nenhum registro encontrado.</td></tr>
+    {% endfor %}
+</table>
+</div>

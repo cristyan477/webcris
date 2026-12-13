@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block titulo %}Listar Disciplinas{% endblock %}
+{% block main %}
+<h2>Lista de Disciplinas</h2>
+{% include 'submenu.html' with cadastrar='cadastrarDisciplina' listar='listarDisciplina' pesquisar='pesquisarDisciplina' %}
+{% include 'disciplina/tabela.html' %}
+{% endblock %}

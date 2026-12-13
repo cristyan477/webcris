@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar Alunos{% endblock %}
+{% block main %}
+<h2>Pesquisar Alunos</h2>
+{% include 'submenu.html' with cadastrar='cadastrarAluno' listar='listarAluno' pesquisar='pesquisarAluno' %}
+<form method="GET" class="pesquisa">
+    <input type="text" name="nome" value="{{ busca }}" placeholder="Nome ou e-mail">
+    <button type="submit">Pesquisar</button>
+</form>
+<h3>Resultado da pesquisa</h3>
+{% include 'aluno/tabela.html' %}
+{% endblock %}

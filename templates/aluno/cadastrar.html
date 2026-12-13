@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastrar Aluno{% endblock %}
+{% block main %}
+<h2>Cadastrar Aluno</h2>
+{% include 'submenu.html' with cadastrar='cadastrarAluno' listar='listarAluno' pesquisar='pesquisarAluno' %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+    </div>
+    <div class="campo">
+        <label>Idade:</label>
+        <input type="number" name="idade" required>
+    </div>
+    <div class="campo">
+        <label>E-mail:</label>
+        <input type="email" name="email" required>
+    </div>
+    <div class="campo">
+        <label>Endereço:</label>
+        <input type="text" name="endereco" required>
+    </div>
+    <div class="campo">
+        <label>Telefone:</label>
+        <input type="text" name="tel" maxlength="11" required>
+    </div>
+   
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

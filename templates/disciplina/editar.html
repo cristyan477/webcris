@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block titulo %}Atualizar Disciplina{% endblock %}
+{% block main %}
+<h2>Atualizar Disciplina</h2>
+{% include 'submenu.html' with cadastrar='cadastrarDisciplina' listar='listarDisciplina' pesquisar='pesquisarDisciplina' %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Matrícula:</label>
+        <select name="matricula_numero" required>
+            <option value="">Selecione</option>
+            {% for x in matriculas %}
+                <option value="{{ x.id }}"{% if x.id == disciplina.matricula_id %} selected{% endif %}>{{ x.numero }} - {{ x.aluno.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="campo">
+        <label>Professor:</label>
+        <select name="professor_id">
+            <option value="">Nenhum</option>
+            {% for x in professores %}
+                <option value="{{ x.id }}"{% if x.id == disciplina.professor_id %} selected{% endif %}>{{ x.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="campo">
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ disciplina.nome }}" required>
+    </div>
+    <div class="campo">
+        <label>Carga horária:</label>
+        <input type="number" name="cargaHoraria" value="{{ disciplina.cargaHoraria }}" required>
+    </div>
+    <div class="campo">
+        <label>Número de aulas:</label>
+        <input type="number" name="numerodeaulas" value="{{ disciplina.numeroDeAulas }}" required>
+    </div>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titulo %}Atualizar Aluno{% endblock %}
+{% block main %}
+<h2>Atualizar Aluno</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ aluno.nome }}" required>
+    </div>
+    <div class="campo">
+        <label>Idade:</label>
+        <input type="number" name="idade" value="{{ aluno.idade }}" required>
+    </div>
+    <div class="campo">
+        <label>E-mail:</label>
+        <input type="email" name="email" value="{{ aluno.email }}" required>
+    </div>
+    <div class="campo">
+        <label>Endereço:</label>
+        <input type="text" name="endereco" value="{{ aluno.endereco }}" required>
+    </div>
+    <div class="campo">
+        <label>Telefone:</label>
+        <input type="text" name="tel" value="{{ aluno.tel }}" maxlength="11" required>
+    </div>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

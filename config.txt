@@ -1,0 +1,24 @@
+inicializacao 
+python manage.py runserver
+
+criacao de tabela ou de atributo 
+python manage.py makemigrations
+python manage.py migrate nomedatabela 
+
+comado para logar no git 
+git config --global user.name "anttonio32"
+git config --global user.email "anttoniopaulo32@gmail.com"
+
+comando para saber se esta logado 
+git config --list
+
+comando para clona repositorio 
+git clone url
+
+trazer e aplicar as alterações do repositório
+git pull 
+git pull origin main
+
+ambiente virtual
+python3 -m venv venv 
+source venv/bin/activate

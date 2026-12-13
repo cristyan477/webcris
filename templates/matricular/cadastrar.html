@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastrar Matrícula{% endblock %}
+{% block main %}
+<h2>Cadastrar Matrícula</h2>
+{% include 'submenu.html' with cadastrar='cadastrarMatricula' listar='listarMatricula' pesquisar='pesquisarMatricula' %}
+{% if erro %}<p class="erro">{{ erro }}</p>{% endif %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Aluno:</label>
+        <select name="aluno_id" required>
+            <option value="">Selecione</option>
+            {% for x in alunos %}
+                <option value="{{ x.id }}"{% if x.id|stringformat:"s" == dados.aluno_id %} selected{% endif %}>{{ x.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="campo">
+        <label>Número da matrícula:</label>
+        <input type="text" name="numero" value="{{ dados.numero }}" required>
+    </div>
+    <div class="campo">
+        <label>Situação:</label>
+        <select name="situacao">
+            {% for s in situacoes %}
+                <option value="{{ s }}"{% if s == dados.situacao %} selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

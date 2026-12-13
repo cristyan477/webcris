@@ -1,0 +1,10 @@
+<div class="rolagem">
+<table>
+    <tr><th>ID</th><th>Título</th><th>Autor</th><th>Páginas</th><th>Disciplina</th><th>Ações</th></tr>
+    {% for livro in livros %}
+    <tr><td>{{ livro.id }}</td><td>{{ livro.titulo }}</td><td>{{ livro.autor }}</td><td>{{ livro.paginas }}</td><td>{{ livro.disciplina.nome|default:"-" }}</td><td><a href="{% url 'editarLivro' livro.id %}">Editar</a><a href="{% url 'excluirLivro' livro.id %}" class="excluir">Excluir</a></td></tr>
+    {% empty %}
+    <tr><td colspan="6">Nenhum registro encontrado.</td></tr>
+    {% endfor %}
+</table>
+</div>

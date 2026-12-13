@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema Acadêmico{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'styles/sistema.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Sistema Acadêmico</h1>
+    </header>
+    <nav>
+        <a href="{% url 'base' %}">Início</a>
+        <a href="{% url 'listarAluno' %}">Alunos</a>
+        <a href="{% url 'listarProfessor' %}">Professores</a>
+        <a href="{% url 'listarDisciplina' %}">Disciplinas</a>
+        <a href="{% url 'listarLivro' %}">Livros</a>
+        <a href="{% url 'listarMatricula' %}">Matrículas</a>
+    </nav>
+    <main>
+        {% block main %}
+        <h2>Bem-vindo ao Sistema Acadêmico</h2>
+        <p>Escolha uma função</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Alunos</h3>
+                <a href="{% url 'cadastrarAluno' %}">Cadastrar</a>
+                <a href="{% url 'listarAluno' %}">Listar</a>
+                <a href="{% url 'pesquisarAluno' %}">Pesquisar</a>
+            </div>
+            <div class="card">
+                <h3>Professores</h3>
+                <a href="{% url 'cadastrarProfessor' %}">Cadastrar</a>
+                <a href="{% url 'listarProfessor' %}">Listar</a>
+                <a href="{% url 'pesquisarProfessor' %}">Pesquisar</a>
+            </div>
+            <div class="card">
+                <h3>Disciplinas</h3>
+                <a href="{% url 'cadastrarDisciplina' %}">Cadastrar</a>
+                <a href="{% url 'listarDisciplina' %}">Listar</a>
+                <a href="{% url 'pesquisarDisciplina' %}">Pesquisar</a>
+            </div>
+            <div class="card">
+                <h3>Livros</h3>
+                <a href="{% url 'cadastrarLivro' %}">Cadastrar</a>
+                <a href="{% url 'listarLivro' %}">Listar</a>
+                <a href="{% url 'pesquisarLivro' %}">Pesquisar</a>
+            </div>
+            <div class="card">
+                <h3>Matrículas</h3>
+                <a href="{% url 'cadastrarMatricula' %}">Cadastrar</a>
+                <a href="{% url 'listarMatricula' %}">Listar</a>
+                <a href="{% url 'pesquisarMatricula' %}">Pesquisar</a>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+    <footer><p>IF Baiano - Sistema Acadêmico</p></footer>
+</body>
+</html>

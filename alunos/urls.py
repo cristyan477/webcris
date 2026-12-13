@@ -2,7 +2,14 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("cadastrar/", views.cadastrar, name="cadastrar_alunos"),
-    path("listar/", views.listar, name="listar_alunos"),
-    path('pesquisar/', views.pesquisar, name= 'pesquisar_alunos')
+    path('cadastrarAluno/', views.cadastrar, name='cadastrarAluno'),
+
+    path('listarAluno/', views.listar, name='listarAluno'),
+
+    path('pesquisarAluno/', views.pesquisar, name='pesquisarAluno'),
+
+    path('atualizarAluno/<int:id>/', views.atualizar, name='atualizarAluno'),
+  
+    path('excluirAluno/<int:id>/', views.excluir, name='excluirAluno'),
+   
 ]

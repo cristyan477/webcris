@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastrar Livro{% endblock %}
+{% block main %}
+<h2>Cadastrar Livro</h2>
+{% include 'submenu.html' with cadastrar='cadastrarLivro' listar='listarLivro' pesquisar='pesquisarLivro' %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="campo">
+        <label>Título:</label>
+        <input type="text" name="titulo" required>
+    </div>
+    <div class="campo">
+        <label>Autor:</label>
+        <input type="text" name="autor" required>
+    </div>
+    <div class="campo">
+        <label>Páginas:</label>
+        <input type="number" name="paginas" required>
+    </div>
+    <div class="campo">
+        <label>Disciplina:</label>
+        <select name="disciplina_id">
+            <option value="">Nenhum</option>
+            {% for x in disciplinas %}
+                <option value="{{ x.id }}">{{ x.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

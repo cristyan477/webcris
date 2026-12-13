@@ -1,0 +1,10 @@
+<div class="rolagem">
+<table>
+    <tr><th>ID</th><th>Aluno</th><th>Número</th><th>Data</th><th>Situação</th><th>Disciplinas</th><th>Ações</th></tr>
+    {% for matricula in matriculas %}
+    <tr><td>{{ matricula.id }}</td><td>{{ matricula.aluno.nome }}</td><td>{{ matricula.numero }}</td><td>{{ matricula.data|date:"d/m/Y" }}</td><td>{{ matricula.situacao }}</td><td>{% for d in matricula.disciplina_set.all %}{{ d.nome }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</td><td><a href="{% url 'editarMatricula' matricula.id %}">Editar</a><a href="{% url 'excluirMatricula' matricula.id %}" class="excluir">Excluir</a></td></tr>
+    {% empty %}
+    <tr><td colspan="7">Nenhum registro encontrado.</td></tr>
+    {% endfor %}
+</table>
+</div>

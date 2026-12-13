@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block titulo %}Listar Professores{% endblock %}
+{% block main %}
+<h2>Lista de Professores</h2>
+{% include 'submenu.html' with cadastrar='cadastrarProfessor' listar='listarProfessor' pesquisar='pesquisarProfessor' %}
+{% include 'professor/tabela.html' %}
+{% endblock %}

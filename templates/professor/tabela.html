@@ -1,0 +1,10 @@
+<div class="rolagem">
+<table>
+    <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Disciplinas</th><th>Ações</th></tr>
+    {% for professor in professores %}
+    <tr><td>{{ professor.id }}</td><td>{{ professor.nome }}</td><td>{{ professor.email }}</td><td>{{ professor.tel }}</td><td>{% for d in professor.disciplina_set.all %}{{ d.nome }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</td><td><a href="{% url 'atualizarProfessor' professor.id %}">Editar</a><a href="{% url 'excluirProfessor' professor.id %}" class="excluir">Excluir</a></td></tr>
+    {% empty %}
+    <tr><td colspan="6">Nenhum registro encontrado.</td></tr>
+    {% endfor %}
+</table>
+</div>
